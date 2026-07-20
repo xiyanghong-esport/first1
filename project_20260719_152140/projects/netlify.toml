@@ -1,0 +1,18 @@
+[build]
+  command = "pnpm install --no-frozen-lockfile && pnpm next build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Static asset long-term cache
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# GeoJSON API cache 24h
+[[headers]]
+  for = "/api/geojson"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
